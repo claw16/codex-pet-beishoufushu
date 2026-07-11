@@ -1,0 +1,6 @@
+*.webp binary
+*.png binary
+pet/*.json text eol=lf
+checksums.txt text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
