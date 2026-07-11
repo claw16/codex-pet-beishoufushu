@@ -52,6 +52,12 @@ ${CODEX_HOME:-$HOME/.codex}/beishoufushu-dialogue/dialogue-quotes.json
 
 编辑该 JSON 文件后，下一次轮播会自动加载新配文。再次运行安装器会保留已有配文；如需恢复默认配文，请设置 `BEISHOUFUSHU_RESET_QUOTES=1`。
 
+卸载对话卡并移除登录自启项：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/claw16/codex-pet-beishoufushu/main/dialogue-card/uninstall.sh | bash
+```
+
 ## 手动安装
 
 将 [`pet/`](./pet) 目录复制到：
@@ -110,6 +116,12 @@ curl -fsSL https://raw.githubusercontent.com/claw16/codex-pet-beishoufushu/main/
 ```
 
 The card starts automatically after macOS login. Edit `${CODEX_HOME:-$HOME/.codex}/beishoufushu-dialogue/dialogue-quotes.json`; the next rotation reloads the file. Re-running the installer preserves customized quotes. Set `BEISHOUFUSHU_RESET_QUOTES=1` to restore the defaults.
+
+To remove the dialogue card and its login item:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/claw16/codex-pet-beishoufushu/main/dialogue-card/uninstall.sh | bash
+```
 
 ## License
 

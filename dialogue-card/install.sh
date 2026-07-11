@@ -46,19 +46,15 @@ if [[ ! -f "$TARGET/dialogue-quotes.json" || "${BEISHOUFUSHU_RESET_QUOTES:-0}" =
   install -m 0644 "$TMP_DIR/dialogue-quotes.json" "$TARGET/dialogue-quotes.json"
 fi
 
-cat > "$PLIST" <<PLIST
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-  <key>Label</key><string>${LABEL}</string>
-  <key>ProgramArguments</key><array>
-    <string>${TARGET}/beishoufushu-dialogue</string>
-    <string>--quotes</string><string>${TARGET}/dialogue-quotes.json</string>
-  </array>
-  <key>RunAtLoad</key><true/>
-  <key>ProcessType</key><string>Interactive</string>
-</dict></plist>
-PLIST
+plutil -create xml1 "$PLIST"
+plutil -insert Label -string "$LABEL" "$PLIST"
+plutil -insert ProgramArguments -json '[]' "$PLIST"
+plutil -insert ProgramArguments.0 -string "$TARGET/beishoufushu-dialogue" "$PLIST"
+plutil -insert ProgramArguments.1 -string "--quotes" "$PLIST"
+plutil -insert ProgramArguments.2 -string "$TARGET/dialogue-quotes.json" "$PLIST"
+plutil -insert RunAtLoad -bool YES "$PLIST"
+plutil -insert ProcessType -string Interactive "$PLIST"
+plutil -lint "$PLIST" >/dev/null
 
 launchctl bootout "gui/${UID_VALUE}/${LABEL}" 2>/dev/null || true
 launchctl bootstrap "gui/${UID_VALUE}" "$PLIST"

@@ -16,6 +16,7 @@ jobs:
       - run: python scripts/validate_pet.py
       - run: bash -n install.sh
       - run: bash -n dialogue-card/install.sh
+      - run: bash -n dialogue-card/uninstall.sh
       - name: Test shell installer locally
         env:
           CODEX_HOME: ${{ runner.temp }}/codex-home
