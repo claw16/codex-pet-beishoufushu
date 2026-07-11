@@ -2,6 +2,8 @@ import AppKit
 import Foundation
 
 private let quoteInterval: TimeInterval = 60
+private let minimumTextWidth: CGFloat = 86
+private let maximumTextWidth: CGFloat = 270
 private let defaultQuotes = [
     "没事，我背着手看着呢。",
     "今天的事，今天再说。",
@@ -96,7 +98,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let screen = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
-        let size = NSSize(width: 330, height: 104)
+        let size = NSSize(width: 180, height: 64)
         let origin = NSPoint(x: screen.maxX - size.width - 36, y: screen.minY + 132)
         panel = NSPanel(contentRect: NSRect(origin: origin, size: size),
                         styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
@@ -123,8 +125,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showNextQuote() {
         guard !quotes.isEmpty, let view = panel.contentView as? DialogueView else { return }
-        view.quoteLabel.stringValue = quotes[quoteIndex]
+        let quote = quotes[quoteIndex]
+        view.quoteLabel.stringValue = quote
+        resizePanel(for: quote)
         quoteIndex = (quoteIndex + 1) % quotes.count
+    }
+
+    private func resizePanel(for quote: String) {
+        let font = NSFont.systemFont(ofSize: 15, weight: .medium)
+        let textBounds = (quote as NSString).boundingRect(
+            with: NSSize(width: maximumTextWidth, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            attributes: [.font: font]
+        )
+        let textWidth = min(maximumTextWidth, max(minimumTextWidth, ceil(textBounds.width)))
+        let textHeight = max(20, ceil(textBounds.height))
+        let size = NSSize(width: textWidth + 58, height: max(64, textHeight + 36))
+        let frame = panel.frame
+        panel.setFrame(
+            NSRect(x: frame.maxX - size.width, y: frame.minY, width: size.width, height: size.height),
+            display: true,
+            animate: true
+        )
     }
 }
 
